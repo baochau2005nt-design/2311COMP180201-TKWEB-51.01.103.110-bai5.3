@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FIT-HCMUE Shop</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        background-color: #f8f9fa;
+      }
+      .card img {
+        height: 220px;
+        object-fit: cover;
+      }
+      .top-right-img img {
+        transition: transform 0.3s ease;
+      }
+      .card img {
+        border-top-left-radius: 0.5rem;
+        border-top-right-radius: 0.5rem;
+        object-fit: cover;
+        height: 250px;
+      }
+      .hh-card {
+        margin: 7px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="bg-light border-bottom">
+      <div
+        class="container py-3 d-flex justify-content-between align-items-center"
+      >
+        <div>
+          <h2 class="m-0 fw-bold">FIT-HCMUE Shop</h2>
+          <img
+            src="images/nhom_nguoi.png"
+            alt="Logo góc phải"
+            style="
+              position: absolute;
+              top: 10px;
+              right: 10px;
+              width: 60px;
+              height: 60px;
+              border-radius: 50%;
+              border: 2px solid #ddd;
+            "
+          />
+          <p class="text-muted small mb-0" id="shop-slogan">
+            Bring knowledge to everyone
+          </p>
+        </div>
+        <div class="d-flex align-items-center">
+          <input
+            type="text"
+            class="form-control me-2"
+            id="search-placeholder"
+            placeholder="Tìm kiếm sản phẩm..."
+          />
+          <button class="btn btn-outline-secondary me-2" id="search-btn">
+            Tìm kiếm
+          </button>
+          <button class="btn btn-link lang-btn" id="lang-en">English</button>
+          <button class="btn btn-link lang-btn" id="lang-vi">Tiếng Việt</button>
+        </div>
+      </div>
+      <nav class="bg-dark">
+        <ul class="nav justify-content-center">
+          <li class="nav-item">
+            <a class="nav-link text-white" href="#">Trang chủ</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white" href="#">Giới thiệu</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white" href="#">Sản phẩm</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white" href="#">Liên hệ</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white" href="#">Hỏi đáp</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a
+              class="nav-link dropdown-toggle text-white"
+              href="#"
+              id="accountDropdown"
+              role="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              <i class="bi bi-person-circle"></i> Tài khoản
+            </a>
+            <ul
+              class="dropdown-menu dropdown-menu-end"
+              aria-labelledby="accountDropdown"
+            >
+              <li><a class="dropdown-item" href="#">Đăng nhập</a></li>
+              <li><a class="dropdown-item" href="#">Đăng ký</a></li>
+              <li><hr class="dropdown-divider" /></li>
+              <li><a class="dropdown-item" href="#">Thông tin cá nhân</a></li>
+              <li>
+                <a class="dropdown-item text-danger" href="#">Đăng xuất</a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <div class="container my-4">
+      <div class="row">
+        <div class="col-md-9">
+          <div class="row g-3" id="product-list"></div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="border p-3 mb-3">
+            <h6 class="fw-bold border-bottom pb-2"><a href="#">Giỏ hàng</a></h6>
+            <img src="images/gio_hang.png" style="height: 50px" />
+            <p>10 sản phẩm</p>
+            <p>5.000.000đ</p>
+          </div>
+          <div class="card hh-card">
+            <div class="card-header">
+              <i class="fab fa-apple"></i>
+              <strong>Tìm kiếm</strong>
+            </div>
+            <div class="card-body">
+              <form>
+                <input placeholder="Keywords" class="form-control" />
+              </form>
+            </div>
+          </div>
+          <div class="border p-3">
+            <h6 class="fw-bold border-bottom pb-2">Chủng loại</h6>
+            <ul class="list-unstyled">
+              <li>Điện thoại</li>
+              <li>Laptop</li>
+              <li>Tablet</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="text-center py-3 border-top bg-light">
+      <p class="mb-0">FIT-HCMUE</p>
+    </footer>
+
+    <script>
+      const products = [
+        {
+          name: "iPhone 14 Plus",
+          price: 24990000,
+          image: "images/iphone-14-plus.webp",
+          screen: "OLED 6.7 inch",
+          chip: "A15 Bionic",
+          ram: "6GB",
+          storage: "128GB",
+          battery: "4323 mAh",
+        },
+        {
+          name: "iPhone 14 Plus",
+          price: 24990000,
+          image: "images/iphone-14-plus.webp",
+          screen: "OLED 6.7 inch",
+          chip: "A15 Bionic",
+          ram: "6GB",
+          storage: "128GB",
+          battery: "4323 mAh",
+        },
+        {
+          name: "iPhone 14 Plus",
+          price: 24990000,
+          image: "images/iphone-14-plus.webp",
+          screen: "OLED 6.7 inch",
+          chip: "A15 Bionic",
+          ram: "6GB",
+          storage: "128GB",
+          battery: "4323 mAh",
+        },
+        {
+          name: "iPhone 14 Plus",
+          price: 24990000,
+          image: "images/iphone-14-plus.webp",
+          screen: "OLED 6.7 inch",
+          chip: "A15 Bionic",
+          ram: "6GB",
+          storage: "128GB",
+          battery: "4323 mAh",
+        },
+        {
+          name: "iPhone 14 Plus",
+          price: 24990000,
+          image: "images/iphone-14-plus.webp",
+          screen: "OLED 6.7 inch",
+          chip: "A15 Bionic",
+          ram: "6GB",
+          storage: "128GB",
+          battery: "4323 mAh",
+        },
+        {
+          name: "iPhone 14 Plus",
+          price: 24990000,
+          image: "images/iphone-14-plus.webp",
+          screen: "OLED 6.7 inch",
+          chip: "A15 Bionic",
+          ram: "6GB",
+          storage: "128GB",
+          battery: "4323 mAh",
+        },
+      ];
+
+      const productContainer = document.getElementById("product-list");
+
+      productContainer.innerHTML = products
+        .map(
+          (p, index) => `
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+          <img src="${p.image}" class="card-img-top" alt="${p.name}">
+          <div class="card-body text-center">
+            <h5 class="card-title">${p.name}</h5>
+            <p class="price text-danger fw-bold">${p.price.toLocaleString(
+              "vi-VN"
+            )} ₫</p>
+            <ul class="list-unstyled text-start small mb-3">
+              <li><strong>Màn hình:</strong> ${p.screen}</li>
+              <li><strong>Chip:</strong> ${p.chip}</li>
+              <li><strong>RAM:</strong> ${p.ram}</li>
+              <li><strong>Bộ nhớ:</strong> ${p.storage}</li>
+              <li><strong>Pin:</strong> ${p.battery}</li>
+            </ul>
+            <button class="btn btn-primary" onclick="viewDetail(${index})">Xem chi tiết</button>
+          </div>
+        </div>
+      </div>
+    `
+        )
+        .join("");
+
+      function viewDetail(index) {
+        localStorage.setItem(
+          "selectedProduct",
+          JSON.stringify(products[index])
+        );
+        window.location.href = "chi_tiet.html";
+      }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
